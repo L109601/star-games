@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>逐星</title>
+<style>
+*{margin:0}
+body{background:#030713;color:#eefaff;font:16px system-ui;overflow:hidden;touch-action:none;user-select:none;cursor:pointer}
+canvas{display:block}
+header,footer{position:fixed;left:5%;right:5%;display:flex;align-items:center;justify-content:space-between}
+header{top:5%;letter-spacing:3px}
+b{font-size:22px}i{color:#63fff1;font-style:normal}
+span,footer{font-size:14px;color:#afc5df;letter-spacing:1px}
+strong{color:#ffda85;font: bold 19px monospace}
+footer{bottom:5%;justify-content:center;text-align:center}
+</style>
+<canvas></canvas>
+<header><b><i>✦</i> 逐星</b><span>最佳　<strong>0</strong></span></header>
+<footer>点击或按空格切换轨道，别漏掉星星</footer>
+<script>
+const $=s=>document.querySelector(s), c=$('canvas'), g=c.getContext('2d')
+const {sin,cos,PI,random,abs,min}=Math, step=2*PI/5, orbits=[155,220]
+let w,h,s,a,r,lane,score,next,stars,tail,dust,playing=false,best=0,last=0
+try{best=+localStorage.starOrbit||0}catch{}
+$('strong').textContent=best
+function point(b){return [r*cos(b),r*sin(b),b]}
+function reset(){
+  a=-2*step; next=a+step; lane=1; r=220; score=0; stars=[0,1,0,1]; dust=[]
+  tail=Array.from({length:36},(_,i)=>point(a-i*.021))
+}
+function tap(){
+  if(!playing){reset();playing=true;$('footer').textContent='点击或按空格切换轨道'}
+  lane=1-lane
+}
+onpointerdown=e=>{if(e.isPrimary&&e.button===0)tap()}
+onkeydown=e=>{if(e.code==='Space'&&!e.repeat)tap()}
+onresize=()=>{
+  const d=min(devicePixelRatio,2)
+  w=innerWidth;h=innerHeight;s=min(w/530,h/660)
+  c.width=w*d;c.height=h*d;c.style.width=w+'px';c.style.height=h+'px'
+  g.setTransform(d*s,0,0,d*s,w*d/2,h*d/2)
+}
+function dot(x,y,r,color){
+  g.fillStyle=color;g.beginPath();g.arc(x,y,r,0,2*PI);g.fill()
+}
+function glow(x,y,r,color){
+  const f=g.createRadialGradient(x,y,0,x,y,r)
+  f.addColorStop(0,color);f.addColorStop(1,color.slice(0,7)+'00');dot(x,y,r,f)
+}
+function star(x,y,k,color){
+  glow(x,y,3*k,color+'55')
+  g.save();g.translate(x,y);g.scale(k,k);g.fillStyle=color;g.beginPath();g.moveTo(0,-1)
+  for(let i=0;i<4;i++){g.quadraticCurveTo(.14,-.14,1,0);g.rotate(PI/2)}
+  g.fill();g.restore();dot(x,y,k/5,'#fff')
+}
+function move(dt){
+  a+=dt*min(3.1,1+score*.055)
+  r+=(orbits[lane]-r)*(1-Math.exp(-23*dt))
+  tail.unshift(point(a))
+  while(a-tail[tail.length-1][2]>.75)tail.pop()
+  if(a<next-.075)return
+  const R=orbits[stars[0]]
+  if(abs(R-r)<20){
+    for(let i=0;i<22;i++)dust.push([R*cos(next),R*sin(next),random()*6.28,50+random()*145,1])
+    stars.shift(); stars.push(random()<.5?0:1); next+=step
+    if(++score>best){
+      $('strong').textContent=best=score
+      try{localStorage.starOrbit=best}catch{}
+    }
+  }else if(a>next+.09){
+    playing=false
+    $('footer').textContent='错过一颗星 · 点击或按空格再来'
+  }
+}
+const sky=Array.from({length:540},()=>[random()-.5,random()-.5,random()**4*1.4+.25])
+function frame(t){
+  const dt=min(.04,(t-last)/1000);last=t
+  if(playing)move(dt)
+  g.fillStyle='#030713';g.fillRect(-w/s,-h/s,2*w/s,2*h/s)
+  glow(-145,-120,480,'#10395c99');glow(160,170,380,'#341c6855')
+  for(const [x,y,z] of sky){
+    g.globalAlpha=.5+.32*sin(t*.0015+x*90)
+    dot(x*w/s,y*h/s,z,'#b7eaff')
+  }
+  g.globalAlpha=1
+  for(const R of orbits){
+    g.strokeStyle='#8accff60';g.lineWidth=1.2;g.beginPath();g.arc(0,0,R,0,7);g.stroke()
+  }
+  for(let i=0;i<120;i++)dot(235*cos(i*PI/60),235*sin(i*PI/60),i%5?.7:1.6,'#8accff55')
+  glow(0,0,203,'#135fffa0');glow(-49,-51,134,'#00fff2bd')
+  dot(0,0,105,'#527dce');dot(-1,-1,104.5,'#84fff8');dot(1.5,2,103,'#030817')
+  glow(35,38,61,'#21357055');glow(-72,-76,48,'#36fff1ba')
+  g.save();g.translate(-72,-76);g.scale(1,.045);glow(0,0,88,'#bdffffcc');g.restore()
+  star(-72,-76,10,'#eaffff')
+  g.textAlign='center';g.fillStyle='white';g.font='bold 66px Arial';g.fillText(score,0,13,160)
+  g.fillStyle='#8daecb';g.font='14px system-ui';g.fillText('得　分',0,46)
+  stars.forEach((id,i)=>{
+    const b=next+i*step,R=orbits[id]
+    star(R*cos(b),R*sin(b),i?11:14+2*sin(t*.006),!i&&!playing&&a>next?'#ff667f':'#ffce62')
+  })
+  for(let p of dust){
+    p[0]+=dt*p[3]*cos(p[2]);p[1]+=dt*p[3]*sin(p[2]);p[4]-=dt*2
+    if(p[4]>0)dot(p[0],p[1],p[4]*2.5,'#ffe799')
+  }
+  dust=dust.filter(p=>p[4]>0)
+  g.lineCap='round';g.strokeStyle='#37ffee'
+  for(let i=1;i<tail.length;i++){
+    const [x,y,b]=tail[i],k=1-(a-b)/.75
+    g.globalAlpha=k;g.lineWidth=11*k
+    g.beginPath();g.moveTo(x,y);g.lineTo(tail[i-1][0],tail[i-1][1]);g.stroke()
+  }
+  g.globalAlpha=1
+  const [x,y]=tail[0];glow(x,y,31,'#13fff7cc');dot(x,y,8,'white')
+  requestAnimationFrame(frame)
+}
+reset();onresize();requestAnimationFrame(frame)
+</script>
+</html>

@@ -26,7 +26,7 @@ i{font:italic 900 16px Arial}
 button{font:inherit;color:inherit;cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent}
 .pilot button{font:800 clamp(17px,2.5vh,25px) Arial;width:clamp(54px,5.2vw,82px);height:clamp(45px,5.8vh,64px);background:#041022db;border:1px solid color-mix(in srgb,var(--tone) 50%,transparent);border-radius:9px;box-shadow:inset 0 -3px #91e4ff19}
 .pilot .lit,.pilot button:active{color:#090e21;background:var(--tone);border-color:white;box-shadow:0 0 22px color-mix(in srgb,var(--tone) 45%,transparent)}
-#cue{bottom:max(4vh,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);white-space:nowrap;letter-spacing:.12em;pointer-events:none;font-size:clamp(14px,1.9vh,21px)}
+#cue{z-index:1;bottom:max(4vh,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);white-space:nowrap;letter-spacing:.12em;pointer-events:none;font-size:clamp(14px,1.9vh,21px)}
 #cue span{display:block;color:#ffdc87;margin-top:6px;font-size:.86em}
 #cue.play{top:15%;bottom:auto;font:italic 900 clamp(18px,3.1vh,32px) Arial;letter-spacing:.04em;color:#ffe49b;text-shadow:0 2px 6px #020714,0 0 18px #ffae37a1}
 #cue.play:after{display:block;content:'';margin:7px auto;height:3px;width:clamp(110px,12vw,190px);background:linear-gradient(90deg,#66efff,#fff,#ff98ec);transform:scaleX(var(--progress));box-shadow:0 0 10px #60ddff}
@@ -40,7 +40,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:none;-webkit-tap-h
 </style>
 <canvas></canvas>
 <header><div><h1><svg viewBox="0 0 52 36" fill="#63edff"><path d="M0 36 27 0 51 36 27 16ZM17 36 27 22 36 36 27 32" /></svg>逐星</h1><small>双人协作</small></div><div id="score">00</div><div id="best">最佳<b>00</b></div></header>
-<div id="cue">并肩穿过金环<span>空格起飞 · 按亮键配合</span></div>
+<div id="cue">并肩穿过金环<span>按空格起飞 · 跟随亮键</span></div>
 <footer>
  <div class="pilot"><b><i>1P</i><span id="pace">前后移动</span></b><button id="KeyW" aria-label="蓝船前进">W</button><button id="KeyS" aria-label="蓝船后退">S</button></div>
  <div class="pilot"><b><i>2P</i><span id="helm">重力翻转</span></b><button id="ArrowLeft" aria-label="向左翻转">←</button><button id="ArrowRight" aria-label="向右翻转">→</button></div>
@@ -449,7 +449,7 @@ const cue=$('#cue'),pace=$('#pace'),helm=$('#helm'),keys=[...document.querySelec
 try{record=+localStorage.starGravityDuo||0}catch{}
 $('#best b').textContent=label(record)
 if(matchMedia('(pointer:coarse)').matches){
- $('#cue span').textContent='轻触起飞 · 按亮键配合'
+ $('#cue span').textContent='轻触起飞 · 跟随亮键'
  $('#KeyW').textContent='前';$('#KeyS').textContent='后'
 }
 function guide(){
@@ -497,7 +497,7 @@ function update(dt){
  travel+=speed*dt;dist-=speed*dt
  if(dist<=0){
   if(!paired()||!aligned()){
-   state=2;cue.textContent='';$('footer').hidden=true;$('#end').hidden=false;$('#score').hidden=true;$('#total').textContent=label(points)
+   state=2;cue.className='';cue.textContent='';$('footer').hidden=true;$('#end').hidden=false;$('#score').hidden=true;$('#total').textContent=label(points)
    $('#reason').textContent=!paired()&&!aligned()?'两船需要并肩对准金环':!paired()?'两船未并肩穿环':'重力方向未对准金环';return
   }
   passed=dir;flash=.48;$('#score').textContent=label(++points)

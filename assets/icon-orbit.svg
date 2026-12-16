@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none">
+  <defs>
+    <radialGradient id="starFill" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(80 76) rotate(90) scale(38)">
+      <stop stop-color="#fffbe6"/>
+      <stop offset=".52" stop-color="#ffe28c"/>
+      <stop offset="1" stop-color="#ffc653"/>
+    </radialGradient>
+    <linearGradient id="orbitLine" x1="24" y1="105" x2="138" y2="44" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#62e9dd" stop-opacity=".18"/>
+      <stop offset=".55" stop-color="#78f2e8"/>
+      <stop offset="1" stop-color="#d6fffa"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="80" cy="80" rx="63" ry="24" transform="rotate(-28 80 80)" stroke="url(#orbitLine)" stroke-width="3"/>
+  <ellipse cx="80" cy="80" rx="51" ry="19" transform="rotate(42 80 80)" stroke="#fff4da" stroke-opacity=".28" stroke-width="1.7" stroke-dasharray="1 7" stroke-linecap="round"/>
+  <circle cx="135" cy="43" r="5" fill="#83f4e9"/>
+  <path d="M135 72c11-1 18-9 20-20" stroke="#83f4e9" stroke-width="1.5" stroke-linecap="round" opacity=".45"/>
+  <circle cx="30" cy="112" r="2.8" fill="#ffd47a"/>
+  <path d="M80 45c2.5 20.5 9 30 32.5 35-23.5 5-30 14.5-32.5 35-2.5-20.5-9-30-32.5-35 23.5-5 30-14.5 32.5-35Z" fill="url(#starFill)"/>
+  <path d="M80 59c1.4 11.2 5.3 16.4 17.8 21-12.5 4.6-16.4 9.8-17.8 21-1.4-11.2-5.3-16.4-17.8-21 12.5-4.6 16.4-9.8 17.8-21Z" fill="#fffdf3" fill-opacity=".74"/>
+</svg>

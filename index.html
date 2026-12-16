@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#060914">
+  <meta name="description" content="逐星游戏厅：两款点开就能玩的网页小游戏——逐星、逐星 · 双人引力飞行。无需下载，无需登录。">
+  <meta property="og:title" content="逐星游戏厅 · 两款小游戏，马上开玩">
+  <meta property="og:description" content="切换轨道接住星星，或和同学一起在 3D 星环中并肩穿行。选一个，现在出发。">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/og-cover.png">
+  <title>逐星游戏厅 · 两款小游戏，马上开玩</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <style>
+    :root {
+      --bg: #060914;
+      --paper: #f7f1e6;
+      --muted: #9eacc0;
+      --line: rgba(206, 222, 255, .13);
+      --sans: "Segoe UI Variable Display", "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, sans-serif;
+      --mono: "Cascadia Mono", "Cascadia Code", Consolas, "Courier New", monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { color-scheme: dark; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      color: var(--paper);
+      background: var(--bg);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .sky {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      overflow: hidden;
+      pointer-events: none;
+      background:
+        radial-gradient(900px 560px at 82% -12%, rgba(56, 112, 178, .25), transparent 66%),
+        radial-gradient(760px 500px at -4% 22%, rgba(255, 194, 102, .095), transparent 69%),
+        radial-gradient(720px 540px at 58% 112%, rgba(72, 78, 155, .15), transparent 72%),
+        #060914;
+    }
+
+    .sky::before,
+    .sky::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-repeat: no-repeat;
+      animation: breathe 10s ease-in-out infinite alternate;
+    }
+
+    .sky::before {
+      opacity: .7;
+      background-image:
+        radial-gradient(1.4px 1.4px at 7% 22%, #fff 50%, transparent 52%),
+        radial-gradient(1px 1px at 15% 68%, #d9f8ff 50%, transparent 52%),
+        radial-gradient(1.6px 1.6px at 23% 14%, #fff 50%, transparent 52%),
+        radial-gradient(1px 1px at 31% 42%, #ffe5b5 50%, transparent 52%),
+        radial-gradient(1.2px 1.2px at 44% 9%, #fff 50%, transparent 52%),
+        radial-gradient(1.7px 1.7px at 52% 31%, #e2fbff 50%, transparent 52%),
+        radial-gradient(1px 1px at 66% 17%, #fff 50%, transparent 52%),
+        radial-gradient(1.4px 1.4px at 73% 57%, #ffe3a8 50%, transparent 52%),
+        radial-gradient(1px 1px at 82% 29%, #fff 50%, transparent 52%),
+        radial-gradient(1.5px 1.5px at 91% 12%, #d7f9ff 50%, transparent 52%),
+        radial-gradient(1px 1px at 94% 75%, #fff 50%, transparent 52%),
+        radial-gradient(1.2px 1.2px at 69% 88%, #fff 50%, transparent 52%),
+        radial-gradient(1.5px 1.5px at 38% 82%, #ffe0a4 50%, transparent 52%),
+        radial-gradient(1px 1px at 12% 92%, #fff 50%, transparent 52%),
+        radial-gradient(1.2px 1.2px at 87% 48%, #fff 50%, transparent 52%);
+    }
+
+    .sky::after {
+      opacity: .48;
+      animation-delay: -5s;
+      background-image:
+        radial-gradient(1px 1px at 4% 43%, #94e9ec 50%, transparent 52%),
+        radial-gradient(.9px .9px at 19% 32%, #fff 50%, transparent 52%),
+        radial-gradient(1px 1px at 28% 91%, #fff 50%, transparent 52%),
+        radial-gradient(1px 1px at 36% 22%, #fff 50%, transparent 52%),
+        radial-gradient(1.3px 1.3px at 48% 66%, #fff 50%, transparent 52%),
+        radial-gradient(.9px .9px at 59% 8%, #bfeef8 50%, transparent 52%),
+        radial-gradient(1px 1px at 78% 79%, #fff 50%, transparent 52%),
+        radial-gradient(1px 1px at 96% 35%, #ffdc96 50%, transparent 52%),
+        radial-gradient(.9px .9px at 88% 92%, #fff 50%, transparent 52%),
+        radial-gradient(1.1px 1.1px at 42% 48%, #fff 50%, transparent 52%);
+    }
+
+    .sky::selection { background: transparent; }
+
+    .page {
+      width: min(1160px, calc(100% - 56px));
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: 30px 0 26px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: .12em;
+    }
+
+    .brand svg {
+      width: 28px;
+      height: 28px;
+      color: #ffd479;
+      filter: drop-shadow(0 0 10px rgba(255, 207, 113, .28));
+    }
+
+    .top-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: #aab8cb;
+      font-size: 12px;
+      letter-spacing: .1em;
+    }
+
+    .top-note .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #7dece3;
+      box-shadow: 0 0 0 4px rgba(125, 236, 227, .08), 0 0 14px rgba(125, 236, 227, .7);
+    }
+
+    .hero {
+      position: relative;
+      padding: clamp(38px, 6.8vh, 76px) 0 clamp(28px, 4.8vh, 46px);
+    }
+
+    .kicker {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      margin: 0 0 15px;
+      color: #8e9cb2;
+      font: 11px/1.5 var(--mono);
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+
+    .kicker .index {
+      color: #ffd479;
+    }
+
+    .kicker .rule {
+      width: 34px;
+      height: 1px;
+      background: rgba(255, 212, 121, .45);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(52px, 7.3vw, 102px);
+      font-weight: 800;
+      letter-spacing: -.035em;
+      line-height: 1.08;
+      text-wrap: balance;
+    }
+
+    h1 .star {
+      display: inline-block;
+      margin-left: 4px;
+      color: #ffd479;
+      font-size: .64em;
+      line-height: .8;
+      transform: translateY(-.08em) rotate(8deg);
+      text-shadow: 0 0 32px rgba(255, 205, 108, .38);
+    }
+
+    .lede {
+      margin: 19px 0 0;
+      color: var(--muted);
+      font-size: clamp(15px, 1.3vw, 18px);
+      line-height: 1.8;
+      letter-spacing: .02em;
+    }
+
+    .lede strong {
+      color: #dfe7f1;
+      font-weight: 600;
+    }
+
+    .games {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .game-card {
+      --accent: #ffd479;
+      --accent-rgb: 255, 212, 121;
+      position: relative;
+      isolation: isolate;
+      display: flex;
+      flex-direction: column;
+      min-height: 405px;
+      padding: 25px 28px 24px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      background:
+        radial-gradient(88% 70% at 100% 0%, rgba(var(--accent-rgb), .11), transparent 65%),
+        linear-gradient(150deg, rgba(20, 29, 48, .90), rgba(9, 14, 27, .94));
+      box-shadow: 0 22px 60px rgba(0, 0, 0, .22), inset 0 1px 0 rgba(255, 255, 255, .035);
+      transition: transform .35s cubic-bezier(.2, .8, .2, 1), border-color .35s ease, box-shadow .35s ease;
+    }
+
+    .game-card.gravity {
+      --accent: #77ebee;
+      --accent-rgb: 119, 235, 238;
+    }
+
+    .game-card::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      top: -95px;
+      right: -75px;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(var(--accent-rgb), .14), transparent 68%);
+      transition: transform .6s cubic-bezier(.2, .8, .2, 1), opacity .4s ease;
+      opacity: .8;
+    }
+
+    .game-card::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      top: 20px;
+      right: 22px;
+      width: 190px;
+      height: 190px;
+      border: 1px solid rgba(var(--accent-rgb), .10);
+      border-radius: 50%;
+      box-shadow: 0 0 0 24px rgba(var(--accent-rgb), .026), 0 0 0 52px rgba(var(--accent-rgb), .018);
+      pointer-events: none;
+    }
+
+    .game-card:hover,
+    .game-card:focus-visible {
+      transform: translateY(-5px);
+      border-color: rgba(var(--accent-rgb), .48);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, .35), 0 0 0 1px rgba(var(--accent-rgb), .06), inset 0 1px 0 rgba(255, 255, 255, .06);
+      outline: none;
+    }
+
+    .game-card:active { transform: translateY(-2px) scale(.995); }
+
+    .game-card:hover::before { transform: scale(1.12); opacity: 1; }
+    .game-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .card-number {
+      color: var(--accent);
+      font: 12px/1 var(--mono);
+      letter-spacing: .12em;
+    }
+
+    .tags {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 7px;
+    }
+
+    .tag {
+      padding: 5px 9px;
+      border: 1px solid rgba(230, 238, 255, .11);
+      border-radius: 999px;
+      color: #b3c0d2;
+      font-size: 11px;
+      line-height: 1.3;
+      letter-spacing: .06em;
+    }
+
+    .card-visual {
+      display: grid;
+      place-items: center;
+      height: 164px;
+      margin-top: 1px;
+      flex: none;
+    }
+
+    .card-visual img {
+      width: 158px;
+      height: 158px;
+      object-fit: contain;
+      filter: drop-shadow(0 15px 26px rgba(var(--accent-rgb), .11));
+      transition: transform .55s cubic-bezier(.2, .8, .2, 1);
+    }
+
+    .game-card:hover .card-visual img { transform: translateY(-4px) scale(1.045) rotate(-2deg); }
+    .gravity:hover .card-visual img { transform: translateY(-4px) scale(1.045) rotate(2deg); }
+
+    .card-copy { margin-top: 3px; }
+
+    .eyebrow {
+      margin: 0 0 5px;
+      color: rgba(var(--accent-rgb), .72);
+      font: 10px/1.4 var(--mono);
+      letter-spacing: .19em;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(30px, 3.1vw, 41px);
+      font-weight: 750;
+      letter-spacing: -.02em;
+      line-height: 1.22;
+    }
+
+    .gravity h2 {
+      font-size: clamp(28px, 2.85vw, 37px);
+      letter-spacing: -.03em;
+    }
+
+    h2 .mid { color: rgba(var(--accent-rgb), .72); font-weight: 500; }
+
+    .description {
+      margin: 9px 0 0;
+      color: #aab7c9;
+      font-size: 14px;
+      line-height: 1.72;
+      text-wrap: balance;
+    }
+
+    .card-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: auto;
+      padding-top: 18px;
+    }
+
+    .controls {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      color: #8593a8;
+      font-size: 11.5px;
+      line-height: 1.2;
+    }
+
+    .controls .group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+
+    .controls .who {
+      margin-right: 1px;
+      color: rgba(var(--accent-rgb), .78);
+      font: 10px/1 var(--mono);
+      letter-spacing: .03em;
+    }
+
+    kbd {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 24px;
+      padding: 4px 7px;
+      border: 1px solid rgba(205, 225, 248, .18);
+      border-bottom-width: 2px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, .038);
+      color: #d6e0ed;
+      font: 11px/1 var(--mono);
+    }
+
+    .enter {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      flex: none;
+      padding: 10px 13px 10px 16px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #07111b;
+      font-size: 13px;
+      font-weight: 750;
+      letter-spacing: .03em;
+      box-shadow: 0 5px 24px rgba(var(--accent-rgb), .10);
+      transition: background .25s ease, box-shadow .25s ease, transform .25s ease;
+    }
+
+    .enter svg {
+      width: 17px;
+      height: 17px;
+      transition: transform .25s ease;
+    }
+
+    .game-card:hover .enter {
+      background: #fff6df;
+      box-shadow: 0 5px 28px rgba(var(--accent-rgb), .24);
+    }
+
+    .gravity:hover .enter { background: #edffff; }
+    .game-card:hover .enter svg { transform: translateX(3px); }
+
+    .footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: auto;
+      padding-top: clamp(28px, 4.5vh, 42px);
+      color: #65748a;
+      font-size: 11.5px;
+      line-height: 1.7;
+      letter-spacing: .07em;
+    }
+
+    .footer .blessing { color: #8d9ab0; }
+
+    @keyframes breathe {
+      from { opacity: .42; }
+      to { opacity: .82; }
+    }
+
+    @media (max-width: 760px) {
+      .page { width: min(100% - 32px, 540px); padding-top: 22px; }
+      .top-note { font-size: 10.5px; letter-spacing: .04em; }
+      .hero { padding-top: 44px; padding-bottom: 30px; }
+      .games { grid-template-columns: 1fr; gap: 16px; }
+      .game-card { min-height: 0; padding: 22px 22px 21px; border-radius: 23px; }
+      .card-visual { height: 138px; margin: 5px 0 4px; }
+      .card-visual img { width: 132px; height: 132px; }
+      .description { font-size: 13.5px; margin-top: 7px; }
+      .card-bottom { padding-top: 16px; }
+      .footer { padding-top: 30px; justify-content: center; text-align: center; }
+    }
+
+    @media (max-width: 380px) {
+      .top-note { display: none; }
+      .enter { padding: 9px 11px 9px 14px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sky" aria-hidden="true"></div>
+
+  <div class="page">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="逐星游戏厅首页">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M16 1c1.1 9.1 5.9 13.9 15 15-9.1 1.1-13.9 5.9-15 15C14.9 21.9 10.1 17.1 1 16 10.1 14.9 14.9 10.1 16 1Z" fill="currentColor"/>
+          <circle cx="26.1" cy="5.4" r="2" fill="#77ebee"/>
+        </svg>
+        <span>逐星游戏厅</span>
+      </a>
+      <div class="top-note"><span class="dot" aria-hidden="true"></span>两款小游戏 · 无需登录</div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="page-title">
+        <p class="kicker"><span class="index">VOL. 01</span><span class="rule" aria-hidden="true"></span><span>A TINY ARCADE</span></p>
+        <h1 id="page-title">逐星游戏厅<span class="star" aria-hidden="true">✦</span></h1>
+        <p class="lede">两款<strong>点开就能玩</strong>的网页小游戏。<br>挑一个，现在出发。</p>
+      </section>
+
+      <section class="games" aria-label="选择游戏">
+        <a class="game-card orbit" href="games/zhuxing.html" aria-label="开始游戏：逐星（2D 轨道反应）">
+          <div class="card-top">
+            <span class="card-number">01 / 02</span>
+            <span class="tags"><span class="tag">2D</span><span class="tag">轨道反应</span></span>
+          </div>
+          <div class="card-visual">
+            <img src="assets/icon-orbit.svg" width="158" height="158" alt="">
+          </div>
+          <div class="card-copy">
+            <p class="eyebrow">ORBIT SWITCH</p>
+            <h2>逐星</h2>
+            <p class="description">点击或按空格切换轨道，接住迎面而来的每颗星。越接越快，别漏掉下一颗。</p>
+          </div>
+          <div class="card-bottom">
+            <span class="controls"><kbd>空格</kbd><span>或点击屏幕</span></span>
+            <span class="enter">开始游戏<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </div>
+        </a>
+
+        <a class="game-card gravity" href="games/zhuxing-3d.html" aria-label="开始游戏：逐星 · 双人引力飞行（3D 双人同屏）">
+          <div class="card-top">
+            <span class="card-number">02 / 02</span>
+            <span class="tags"><span class="tag">3D</span><span class="tag">双人同屏</span></span>
+          </div>
+          <div class="card-visual">
+            <img src="assets/icon-gravity.svg" width="158" height="158" alt="">
+          </div>
+          <div class="card-copy">
+            <p class="eyebrow">CO-OP GRAVITY RUN</p>
+            <h2>逐星 <span class="mid">·</span> 双人引力飞行</h2>
+            <p class="description">同屏双人协作：一人管前后，一人管翻转。两船并肩、对准金环，一起穿过才得分。</p>
+          </div>
+          <div class="card-bottom">
+            <span class="controls"><span class="group"><span class="who">1P</span>前后<kbd>W</kbd><kbd>S</kbd></span><span class="group"><span class="who">2P</span>翻转<kbd>←</kbd><kbd>→</kbd></span></span>
+            <span class="enter">开始游戏<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </div>
+        </a>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>无需安装 · 免费游玩 · 打开即玩</span>
+      <span class="blessing">3D 版本建议使用新版 Chrome / Edge　✦　祝你好运，同学。</span>
+    </footer>
+  </div>
+</body>
+</html>

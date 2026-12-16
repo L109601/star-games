@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none">
+  <defs>
+    <linearGradient id="gateGold" x1="41" y1="38" x2="119" y2="122" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff0b3"/>
+      <stop offset="1" stop-color="#ffbd52"/>
+    </linearGradient>
+    <linearGradient id="gateCyan" x1="58" y1="52" x2="112" y2="110" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#b5ffff"/>
+      <stop offset="1" stop-color="#4cdedc"/>
+    </linearGradient>
+    <radialGradient id="gateCore" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(80 80) rotate(90) scale(22)">
+      <stop stop-color="#fff7d4"/>
+      <stop offset="1" stop-color="#ffc75d"/>
+    </radialGradient>
+  </defs>
+  <g transform="rotate(45 80 80)">
+    <rect x="35" y="35" width="90" height="90" rx="24" stroke="url(#gateGold)" stroke-width="3.8"/>
+    <rect x="50" y="50" width="60" height="60" rx="17" stroke="url(#gateCyan)" stroke-width="3.2"/>
+    <rect x="64" y="64" width="32" height="32" rx="10" stroke="#e8fbff" stroke-opacity=".55" stroke-width="1.6"/>
+  </g>
+  <path d="M80 60c2 11 5 14.5 20 20-15 5.5-18 9-20 20-2-11-5-14.5-20-20 15-5.5 18-9 20-20Z" fill="url(#gateCore)"/>
+  <path d="M27 118c17 16 53 18 79 2" stroke="#76eff0" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="1 7"/>
+  <path d="M22 92 47 98 37 115 31 107Z" fill="#edffff"/>
+  <circle cx="139" cy="34" r="3.2" fill="#ffd987"/>
+  <circle cx="24" cy="46" r="1.9" fill="#8ff7f0"/>
+</svg>

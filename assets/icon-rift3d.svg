@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none">
+  <defs>
+    <linearGradient id="rf3Gold" x1="26" y1="31" x2="133" y2="128" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff4bd"/>
+      <stop offset=".55" stop-color="#e8b85e"/>
+      <stop offset="1" stop-color="#ba7438"/>
+    </linearGradient>
+    <linearGradient id="rf3Blade" x1="80" y1="16" x2="80" y2="106" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#d8ffff"/>
+      <stop offset=".35" stop-color="#6df0fb"/>
+      <stop offset="1" stop-color="#288bd4"/>
+    </linearGradient>
+    <linearGradient id="rf3Steel" x1="49" y1="92" x2="116" y2="130" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#c6fbff"/>
+      <stop offset=".5" stop-color="#43bfe6"/>
+      <stop offset="1" stop-color="#225a9f"/>
+    </linearGradient>
+    <radialGradient id="rf3Gem" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(80 80) rotate(90) scale(20)">
+      <stop stop-color="#fffbe2"/>
+      <stop offset=".6" stop-color="#ffe38c"/>
+      <stop offset="1" stop-color="#f4ad47"/>
+    </radialGradient>
+  </defs>
+  <circle cx="80" cy="80" r="58" stroke="#b4d8ff" stroke-opacity=".14" stroke-width="1.4" stroke-dasharray="2 8"/>
+  <g fill="url(#rf3Gold)">
+    <path d="M68 82 47 57 20 39 29 61 44 78 29 73 47 91 66 99Z"/>
+    <path d="M68 82 43 69 19 68 34 83 50 95 67 104Z" opacity=".78"/>
+    <path d="M92 82 113 57 140 39 131 61 116 78 131 73 113 91 94 99Z"/>
+    <path d="M92 82 117 69 141 68 126 83 110 95 93 104Z" opacity=".78"/>
+  </g>
+  <path d="M80 14 93 54 86 93 80 103 74 93 67 54Z" fill="url(#rf3Blade)" stroke="#efffff" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M80 24V95" stroke="#f2ffff" stroke-width="2" stroke-linecap="round" opacity=".75"/>
+  <path d="M52 92c17 8 37 8 56 0l6 14c-21 9-47 9-68 0Z" fill="url(#rf3Steel)" stroke="#dbffff" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M75 103h10l3 24c0 5-16 5-16 0Z" fill="url(#rf3Gold)"/>
+  <circle cx="80" cy="132" r="5.5" fill="url(#rf3Gem)" stroke="#fff4bd" stroke-width="1.4"/>
+  <path d="M80 50c1.8 15 5.8 19.5 21 22-15.2 2.5-19.2 7-21 22-1.8-15-5.8-19.5-21-22 15.2-2.5 19.2-7 21-22Z" fill="url(#rf3Gem)"/>
+  <circle cx="128" cy="24" r="3.2" fill="#ffdc89"/>
+  <circle cx="28" cy="127" r="2.2" fill="#8eefff"/>
+</svg>

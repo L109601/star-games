@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#060914">
-  <meta name="description" content="逐星游戏厅：四款点开就能玩的网页小游戏——逐星、逐星 · 双人引力飞行、逐星 · 星海对决、边境传说 · 星辉峡谷。无需下载，无需登录。">
-  <meta property="og:title" content="逐星游戏厅 · 四款小游戏，马上开玩">
-  <meta property="og:description" content="接住星星、并肩穿越星环、来一场 75 秒星海对决，或走进星辉峡谷推塔对战。选一个，现在出发。">
+  <meta name="description" content="逐星游戏厅：五款点开就能玩的网页小游戏——逐星、逐星 · 双人引力飞行、逐星 · 星海对决、边境传说 · 星辉峡谷、边境传说 3D · 云阙之战。无需下载，无需登录。">
+  <meta property="og:title" content="逐星游戏厅 · 五款小游戏，马上开玩">
+  <meta property="og:description" content="接住星星、并肩穿越星环、来一场双人空战，或在 2D / 3D 云阙峡谷推塔对战。选一个，现在出发。">
   <meta property="og:type" content="website">
   <meta property="og:image" content="assets/og-cover.png">
-  <title>逐星游戏厅 · 四款小游戏，马上开玩</title>
+  <title>逐星游戏厅 · 五款小游戏，马上开玩</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <style>
     :root {
@@ -206,7 +206,7 @@
 
     .games {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(12, minmax(0, 1fr));
       gap: 18px;
     }
 
@@ -227,7 +227,12 @@
         linear-gradient(150deg, rgba(20, 29, 48, .90), rgba(9, 14, 27, .94));
       box-shadow: 0 22px 60px rgba(0, 0, 0, .22), inset 0 1px 0 rgba(255, 255, 255, .035);
       transition: transform .35s cubic-bezier(.2, .8, .2, 1), border-color .35s ease, box-shadow .35s ease;
+      grid-column: span 4;
     }
+
+    /* 3 cards on the first row, 2 centred cards on the second row. */
+    .game-card:nth-child(4) { grid-column: 3 / span 4; }
+    .game-card:nth-child(5) { grid-column: 7 / span 4; }
 
     .game-card.gravity {
       --accent: #77ebee;
@@ -242,6 +247,11 @@
     .game-card.rift {
       --accent: #98e9b5;
       --accent-rgb: 152, 233, 181;
+    }
+
+    .game-card.rift3d {
+      --accent: #91b9ff;
+      --accent-rgb: 145, 185, 255;
     }
 
     .game-card::before {
@@ -336,6 +346,7 @@
     .gravity:hover .card-visual img { transform: translateY(-4px) scale(1.045) rotate(2deg); }
     .duel:hover .card-visual img { transform: translateY(-4px) scale(1.045) rotate(1.5deg); }
     .rift:hover .card-visual img { transform: translateY(-4px) scale(1.045) rotate(-1.5deg); }
+    .rift3d:hover .card-visual img { transform: translateY(-4px) scale(1.045) rotate(-1.5deg); }
 
     .card-copy { margin-top: 3px; }
 
@@ -358,6 +369,11 @@
     .rift h2 {
       font-size: clamp(24px, 2.05vw, 29px);
       letter-spacing: -.045em;
+    }
+
+    .rift3d h2 {
+      font-size: clamp(25px, 2.15vw, 31px);
+      letter-spacing: -.04em;
     }
 
     h2 .mid { color: rgba(var(--accent-rgb), .72); font-weight: 500; }
@@ -450,6 +466,7 @@
     .gravity:hover .enter { background: #edffff; }
     .duel:hover .enter { background: #fff0fb; }
     .rift:hover .enter { background: #f1fff5; }
+    .rift3d:hover .enter { background: #eef5ff; }
     .game-card:hover .enter svg { transform: translateX(3px); }
 
     .footer {
@@ -473,7 +490,7 @@
       to { opacity: .82; }
     }
 
-    /* Tighter vertical rhythm so a common 1366×768 laptop still sees all three entries. */
+    /* Tighter vertical rhythm for shorter laptop screens. */
     @media (min-width: 1201px) and (max-height: 830px) {
       .page { padding: 18px 0 16px; }
       .hero { padding: 25px 0 20px; }
@@ -496,7 +513,8 @@
     @media (max-width: 1200px) {
       .page { width: min(100% - 48px, 660px); }
       .games { grid-template-columns: 1fr; gap: 18px; }
-      .game-card { min-height: 0; padding: 24px 26px 23px; }
+      .game-card { grid-column: auto; min-height: 0; padding: 24px 26px 23px; }
+      .game-card:nth-child(4), .game-card:nth-child(5) { grid-column: auto; }
       .card-visual { height: 150px; margin: 3px 0 2px; }
       .card-visual img { width: 146px; height: 146px; }
     }
@@ -536,20 +554,20 @@
         </svg>
         <span>逐星游戏厅</span>
       </a>
-      <div class="top-note"><span class="dot" aria-hidden="true"></span>四款小游戏 · 无需登录</div>
+      <div class="top-note"><span class="dot" aria-hidden="true"></span>五款小游戏 · 无需登录</div>
     </header>
 
     <main>
       <section class="hero" aria-labelledby="page-title">
         <p class="kicker"><span class="index">VOL. 01</span><span class="rule" aria-hidden="true"></span><span>A TINY ARCADE</span></p>
         <h1 id="page-title">逐星游戏厅<span class="star" aria-hidden="true">✦</span></h1>
-        <p class="lede">四款<strong>点开就能玩</strong>的网页小游戏。<br>挑一个，现在出发。</p>
+        <p class="lede">五款<strong>点开就能玩</strong>的网页小游戏。<br>挑一个，现在出发。</p>
       </section>
 
       <section class="games" aria-label="选择游戏">
         <a class="game-card orbit" href="games/zhuxing.html" aria-label="开始游戏：逐星（2D 轨道反应）">
           <div class="card-top">
-            <span class="card-number">01 / 04</span>
+            <span class="card-number">01 / 05</span>
             <span class="tags"><span class="tag">2D</span><span class="tag">轨道反应</span></span>
           </div>
           <div class="card-visual">
@@ -568,7 +586,7 @@
 
         <a class="game-card gravity" href="games/zhuxing-3d.html" aria-label="开始游戏：逐星 · 双人引力飞行（3D 双人同屏）">
           <div class="card-top">
-            <span class="card-number">02 / 04</span>
+            <span class="card-number">02 / 05</span>
             <span class="tags"><span class="tag">3D</span><span class="tag">双人同屏</span></span>
           </div>
           <div class="card-visual">
@@ -587,8 +605,8 @@
 
         <a class="game-card duel" href="games/zhuxing-duel.html" aria-label="开始游戏：逐星 · 星海对决（3D 双人分屏对战）">
           <div class="card-top">
-            <span class="card-number">03 / 04</span>
-            <span class="tags"><span class="tag">3D</span><span class="tag">双人分屏</span></span>
+            <span class="card-number">03 / 05</span>
+            <span class="tags"><span class="tag">3D</span><span class="tag">双人空战</span></span>
           </div>
           <div class="card-visual">
             <img src="assets/icon-duel.svg" width="158" height="158" alt="">
@@ -596,17 +614,17 @@
           <div class="card-copy">
             <p class="eyebrow">STELLAR DUEL</p>
             <h2>逐星 <span class="mid">·</span> 星海对决</h2>
-            <p class="description">75 秒星海夺分战：采集星晶、追逐焰晶、争夺金核，还能冲撞夺分。最后 15 秒采集翻倍。</p>
+            <p class="description">3D 双人空战：双方各 100 能量。连射、冲刺躲弹、撞击吸能，捡补给放道具；击落对手或 75 秒后领先获胜。</p>
           </div>
           <div class="card-bottom">
-            <span class="controls"><span class="group"><span class="who">1P</span><kbd>WASD</kbd><kbd>F</kbd></span><span class="group"><span class="who">2P</span><kbd>方向键</kbd><kbd>Enter</kbd></span></span>
+            <span class="controls" title="1P 苍蓝：WASD 飞行，G 连射，F 冲刺，H 道具 ｜ 2P 绯影：方向键飞行，K 连射，Enter 冲刺，L 道具"><span class="group"><span class="who">1P</span><kbd>WASD</kbd><kbd>G</kbd><kbd>F</kbd><kbd>H</kbd></span><span class="group"><span class="who">2P</span><kbd>方向键</kbd><kbd>K</kbd><kbd>Enter</kbd><kbd>L</kbd></span></span>
             <span class="enter">开始游戏<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </div>
         </a>
 
         <a class="game-card rift" href="games/border-legend.html" aria-label="开始游戏：边境传说 · 星辉峡谷（1V1 人机推塔）">
           <div class="card-top">
-            <span class="card-number">04 / 04</span>
+            <span class="card-number">04 / 05</span>
             <span class="tags"><span class="tag">2D</span><span class="tag">1V1 推塔</span></span>
           </div>
           <div class="card-visual">
@@ -619,6 +637,25 @@
           </div>
           <div class="card-bottom">
             <span class="controls"><span class="group"><kbd>WASD</kbd>移动</span><span class="group"><kbd>J</kbd>普攻</span><span class="group"><kbd>QER</kbd>技能</span></span>
+            <span class="enter">开始游戏<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </div>
+        </a>
+
+        <a class="game-card rift3d" href="games/riftfront-3d.html" aria-label="开始游戏：边境传说 3D · 云阙之战（3V3 三路推塔）">
+          <div class="card-top">
+            <span class="card-number">05 / 05</span>
+            <span class="tags"><span class="tag">3D</span><span class="tag">3V3 推塔</span></span>
+          </div>
+          <div class="card-visual">
+            <img src="assets/icon-rift3d.svg" width="158" height="158" alt="">
+          </div>
+          <div class="card-copy">
+            <p class="eyebrow">RIFTFRONT 3D</p>
+            <h2>边境传说 3D <span class="mid">·</span> 云阙之战</h2>
+            <p class="description">3V3 三路推塔：6 位英雄可选，补兵升级、购买装备、释放技能，与队友一起拆塔并击碎敌方水晶。</p>
+          </div>
+          <div class="card-bottom">
+            <span class="controls"><span class="group"><kbd>WASD</kbd>移动</span><span class="group"><kbd>J</kbd>普攻</span><span class="group"><kbd>Q E R</kbd>技能</span></span>
             <span class="enter">开始游戏<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </div>
         </a>
